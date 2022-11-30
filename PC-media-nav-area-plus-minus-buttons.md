@@ -1,0 +1,1 @@
+PC media nav area plus/minus buttons don't work.
