@@ -1,5 +1,6 @@
 Current nav area shrink/expand buttons code:
-```js
+
+``` javascript
 const cbody = getComputedStyle(document.querySelector('body'));
 const nav_h = cbody.getPropertyValue("--nav-h");
 const nav_h_2 = cbody.getPropertyValue("--nav-h-2");
@@ -30,5 +31,27 @@ nav_shrink_button.onclick = () => {
 }
 ```
 Need to introduce event listener to respond for window size change:
+
 1. get the media query list object
-`mql = window.matchMedia(pc_media);`
+```js
+isWide = window.matchMedia(wide_media);
+```
+
+2. register the function for a media query:
+``` js
+const whenWide = (isWide) => {
+  expand.onclick = isWide.matches ? expand_wide : expand_narrow;
+  shrink.onclick = isWide.matches ? shrink_wide : shrink_narrow;
+};
+```
+
+3. add event listener
+``` js
+isWide.addListener(whenWide);
+```
+
+4. execute once the handler for the 1st time check:
+``` js
+whenWide(isWide);
+```
+  
