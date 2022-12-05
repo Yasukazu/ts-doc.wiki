@@ -1,0 +1,1 @@
+Put h2 just after &lt;section&gt;, also h3 just after &lt;article&gt;
